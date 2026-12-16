@@ -44,10 +44,10 @@
             --text-light: #F5F5F5;
             --text-muted-light: #B8B8B8;
             
-            --border-light: rgba(139, 0, 0, 0.12);
+            --border-light: rgba(139, 0, 0, 0.1);
             --border-medium: rgba(212, 175, 55, 0.35);
-            --shadow-light: rgba(0, 0, 0, 0.06);
-            --shadow-medium: rgba(0, 0, 0, 0.16);
+            --shadow-light: rgba(0, 0, 0, 0.07);
+            --shadow-medium: rgba(0, 0, 0, 0.18);
             
             --transition-smooth: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -102,12 +102,12 @@
 
         .font-title { font-family: 'Yatra One', cursive; }
         a { text-decoration: none; color: inherit; }
-        .container { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
+        .container { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; }
 
-        /* Scroll & Motion Animations */
+        /* Animations */
         .reveal {
             opacity: 0;
-            transform: translateY(26px);
+            transform: translateY(28px);
             transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
         }
@@ -120,10 +120,7 @@
             50% { transform: scale(1.06); }
             100% { transform: scale(1); }
         }
-        @keyframes floatDiya {
-            0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.35)); }
-            50% { transform: translateY(-4px); filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.75)); }
-        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
         /* ========================================= */
         /* TOP BAR & HEADER                          */
@@ -201,11 +198,11 @@
         @media(max-width: 768px) { .sticky-socials { display: none; } }
 
         /* ========================================= */
-        /* DEVOTIONAL HERO BANNER                    */
+        /* HERO HEADER                               */
         /* ========================================= */
-        .about-banner {
+        .about-hero {
             position: relative;
-            padding: 4.25rem 0 3.75rem;
+            padding: 3.75rem 0 3.25rem;
             text-align: center;
             background: radial-gradient(circle at top, #3b0909 0%, var(--brand-dark) 82%);
             overflow: hidden;
@@ -213,231 +210,193 @@
             border-bottom-right-radius: 3rem;
             border-bottom: 3px solid var(--brand-gold);
         }
-        .about-banner-bg {
+        .about-hero-bg {
             position: absolute;
             inset: 0;
             background-image: url('../assets/images/banner7.jpeg');
             background-size: cover;
             background-position: center;
-            opacity: 0.24;
-            animation: slowZoom 24s ease-in-out infinite;
+            opacity: 0.25;
+            animation: slowZoom 22s ease-in-out infinite;
             z-index: 0;
         }
-        .about-banner-overlay {
+        .about-hero-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to bottom, rgba(12, 12, 12, 0.55) 0%, rgba(12, 12, 12, 0.9) 100%);
+            background: linear-gradient(to bottom, rgba(12, 12, 12, 0.5) 0%, rgba(12, 12, 12, 0.9) 100%);
             z-index: 1;
         }
-        .about-banner-inner { position: relative; z-index: 2; padding: 0 1.5rem; }
-        .diya-mark {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            background: rgba(212, 175, 55, 0.14);
-            border: 1.5px solid rgba(212, 175, 55, 0.55);
-            color: var(--brand-gold);
-            margin-bottom: 0.85rem;
-            animation: floatDiya 3.5s ease-in-out infinite;
-        }
-        .diya-mark svg { width: 26px; height: 26px; }
-        .about-banner h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); color: #FFF; line-height: 1.2; margin-bottom: 0.35rem; }
-        .about-banner h1 span { color: var(--brand-gold); }
-        .about-banner p { color: var(--brand-gold-light); font-size: 1.05rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+        .about-hero-content { position: relative; z-index: 2; padding: 0 1.5rem; }
+        .about-hero h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); color: #FFF; line-height: 1.2; margin-bottom: 0.35rem; }
+        .about-hero h1 span { color: var(--brand-gold); }
+        .about-hero p { color: var(--brand-gold-light); font-size: 1.05rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
 
         /* ========================================= */
-        /* EDITORIAL MANUSCRIPT & CHRONICLE LAYOUT   */
+        /* PHOTO & PARAGRAPH SHOWCASE VIEW           */
         /* ========================================= */
-        .editorial-main { padding: 3.5rem 0 4.5rem; }
+        .about-showcase { padding: 3.5rem 0 4.5rem; }
 
-        .editorial-header-band {
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-            padding-bottom: 1.75rem;
-            border-bottom: 1px solid var(--border-medium);
-            margin-bottom: 2.5rem;
+        .section-intro {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 3rem;
         }
-        .editorial-kicker {
+        .section-kicker {
+            display: block;
             font-size: 0.85rem;
             font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--brand-crimson);
+            margin-bottom: 0.35rem;
         }
-        [data-theme="dark"] .editorial-kicker { color: var(--brand-gold); }
-        .editorial-heading {
+        [data-theme="dark"] .section-kicker { color: var(--brand-gold); }
+        .section-heading {
             font-family: 'Yatra One', cursive;
-            font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+            font-size: clamp(1.75rem, 3.2vw, 2.4rem);
             color: var(--text-primary);
-            line-height: 1.3;
+            margin-bottom: 0.75rem;
         }
-
-        /* Era Navigation Strip */
-        .era-nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.65rem;
-        }
-        .era-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.45rem 1rem;
+        .gold-rule {
+            width: 64px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--brand-crimson), var(--brand-gold));
+            margin: 0 auto;
             border-radius: 999px;
-            font-size: 0.88rem;
-            font-weight: 700;
-            background: var(--surface-alt);
-            color: var(--text-primary);
-            border: 1px solid var(--border-medium);
-            transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
         }
-        .era-chip span { color: var(--brand-crimson); }
-        [data-theme="dark"] .era-chip span { color: var(--brand-gold); }
-        .era-chip:hover {
-            background: var(--brand-gold);
-            color: #121212;
-            border-color: var(--brand-gold);
-            transform: translateY(-2px);
-        }
-        .era-chip:hover span { color: #121212; }
 
-        /* Flowing Chapters (No Boxed Cards) */
-        .story-chapter {
-            padding: 1.75rem 0 1.75rem 1.75rem;
-            border-left: 2px solid var(--border-medium);
+        .photo-story-row {
+            display: grid;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 3.5rem;
+            padding: 1.75rem;
+            border-radius: 1.5rem;
+            background: rgba(255, 253, 248, 0.82);
+            border: 1px solid var(--border-light);
+            box-shadow: 0 12px 32px var(--shadow-light);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        [data-theme="dark"] .photo-story-row {
+            background: rgba(24, 21, 17, 0.88);
+        }
+        .photo-story-row:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 42px var(--shadow-medium);
+            border-color: rgba(212, 175, 55, 0.45);
+        }
+        @media(min-width: 860px) {
+            .photo-story-row {
+                grid-template-columns: 0.92fr 1.08fr;
+                gap: 2.75rem;
+                padding: 2.25rem;
+            }
+            .photo-story-row.reverse .story-media-col {
+                order: 2;
+            }
+            .photo-story-row.reverse .story-text-col {
+                order: 1;
+            }
+        }
+
+        .story-frame {
             position: relative;
-            transition: border-color 0.3s ease;
+            border-radius: 1.15rem;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            border: 2px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 10px 24px var(--shadow-light);
+            cursor: zoom-in;
+            background: var(--brand-dark);
         }
-        .story-chapter:hover { border-left-color: var(--brand-gold); }
-        .story-chapter::before {
-            content: '';
+        .story-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .story-frame:hover img {
+            transform: scale(1.05);
+        }
+        .story-caption-pill {
             position: absolute;
-            left: -6px;
-            top: 2.15rem;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--brand-crimson);
-            box-shadow: 0 0 0 3px var(--surface-main), 0 0 0 4.5px var(--brand-gold);
-            transition: transform 0.3s ease;
+            bottom: 0.85rem;
+            left: 0.85rem;
+            background: rgba(18, 18, 18, 0.86);
+            color: var(--brand-gold);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            pointer-events: none;
         }
-        .story-chapter:hover::before { transform: scale(1.25); }
-        .chapter-tag {
+
+        .story-badge {
             display: inline-block;
             font-size: 0.8rem;
             font-weight: 700;
             letter-spacing: 1px;
             color: var(--brand-crimson);
-            margin-bottom: 0.5rem;
+            background: var(--surface-alt);
+            border: 1px solid var(--border-medium);
+            padding: 0.22rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.7rem;
         }
-        [data-theme="dark"] .chapter-tag { color: var(--brand-gold); }
-        .story-chapter p {
-            color: var(--text-secondary);
-            font-size: 1.12rem;
-            line-height: 1.88;
-            text-align: justify;
-        }
+        [data-theme="dark"] .story-badge { color: var(--brand-gold); }
 
-        /* Ornamental Sacred Divider */
-        .sacred-divider {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
-            margin: 3rem 0;
-            color: var(--brand-gold);
-        }
-        .sacred-divider::before,
-        .sacred-divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
-        }
-        .sacred-divider span {
-            font-size: 1.15rem;
-            letter-spacing: 4px;
-            color: var(--brand-crimson);
-        }
-        [data-theme="dark"] .sacred-divider span { color: var(--brand-gold); }
-
-        /* Open Two-Column Editorial Split (Mission & Social Impact) */
-        .editorial-split {
-            display: grid;
-            gap: 2.5rem;
-        }
-        @media(min-width: 860px) {
-            .editorial-split {
-                grid-template-columns: 1fr 1fr;
-                gap: 0;
-            }
-            .editorial-col:first-child {
-                padding-right: 2.75rem;
-                border-right: 1px solid var(--border-medium);
-            }
-            .editorial-col:last-child {
-                padding-left: 2.75rem;
-            }
-        }
-        .editorial-col h3 {
+        .story-text-col h3 {
             font-family: 'Yatra One', cursive;
-            font-size: clamp(1.45rem, 2.4vw, 1.8rem);
-            color: var(--brand-crimson);
-            margin-bottom: 1.15rem;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
+            font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+            color: var(--text-primary);
+            margin-bottom: 0.85rem;
+            line-height: 1.3;
         }
-        [data-theme="dark"] .editorial-col h3 { color: var(--brand-gold); }
+        .story-text-col p {
+            color: var(--text-secondary);
+            font-size: 1.08rem;
+            line-height: 1.85;
+            text-align: justify;
+            margin-bottom: 1rem;
+        }
+        .story-text-col p:last-child { margin-bottom: 0; }
 
-        .mission-list {
+        .mission-points {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 0.95rem;
+            gap: 0.8rem;
         }
-        .mission-list li {
+        .mission-points li {
             position: relative;
             padding-left: 1.6rem;
             color: var(--text-secondary);
-            font-size: 1.08rem;
-            line-height: 1.78;
+            font-size: 1.06rem;
+            line-height: 1.75;
             transition: transform 0.25s ease, color 0.25s ease;
         }
-        .mission-list li::before {
-            content: '❖';
+        .mission-points li::before {
+            content: '✦';
             position: absolute;
             left: 0;
             top: 0.05rem;
             color: var(--brand-gold);
             font-size: 0.95rem;
-            transition: transform 0.25s ease, color 0.25s ease;
         }
-        .mission-list li:hover { transform: translateX(4px); color: var(--text-primary); }
-        .mission-list li:hover::before { color: var(--brand-crimson); transform: rotate(45deg); }
-
-        .impact-copy {
-            display: flex;
-            flex-direction: column;
-            gap: 1.1rem;
-            margin-bottom: 1.65rem;
-        }
-        .impact-copy p {
-            color: var(--text-secondary);
-            font-size: 1.08rem;
-            line-height: 1.82;
-            text-align: justify;
+        .mission-points li:hover {
+            transform: translateX(4px);
+            color: var(--text-primary);
         }
 
-        .editorial-link {
+        .story-cta {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.65rem 1.5rem;
+            gap: 0.45rem;
+            margin-top: 1.15rem;
+            padding: 0.62rem 1.45rem;
             border-radius: 50px;
             font-weight: 700;
             color: var(--text-primary);
@@ -445,11 +404,45 @@
             border: 2px solid var(--brand-gold);
             transition: var(--transition-smooth);
         }
-        .editorial-link:hover {
+        .story-cta:hover {
             background: var(--brand-gold);
             color: #121212;
             transform: translateX(4px);
         }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.94);
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .lightbox.active { display: flex; animation: fadeIn 0.25s ease; }
+        .lightbox img {
+            max-width: 100%;
+            max-height: 88vh;
+            border-radius: 0.65rem;
+            border: 3px solid var(--brand-gold);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 50%;
+            width: 3rem;
+            height: 3rem;
+            color: #FFFFFF;
+            font-size: 2rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .lightbox-close:hover { background: var(--brand-gold); color: #121212; }
 
         /* ========================================= */
         /* FOOTER                                    */
@@ -479,9 +472,9 @@
             .brand-text span { font-size: 0.7rem; }
             .nav-controls-wrapper { gap: 0.25rem; }
             .theme-toggle, .mobile-toggle { padding: 0.25rem; }
-            .editorial-main { padding: 2.25rem 0 3.5rem; }
-            .story-chapter { padding: 1.25rem 0 1.25rem 1.15rem; }
-            .story-chapter::before { top: 1.65rem; }
+            .about-showcase { padding: 2.25rem 0 3.5rem; }
+            .photo-story-row { padding: 1.25rem; margin-bottom: 2rem; gap: 1.25rem; }
+            .story-text-col h3 { text-align: center; }
         }
     </style>
 </head>
@@ -587,72 +580,113 @@
         </div>
     </div>
 
-    
 
-    <!-- Editorial Manuscript & Chronicle Content -->
-    <main class="editorial-main container">
-        <div class="editorial-header-band reveal">
-            <div>
-                <div class="editorial-kicker">ପରମ୍ପରା ଓ ଯାତ୍ରା</div>
-                <h2 class="editorial-heading">ଶ୍ରୀ ରାମଲୀଳା ନାଟ୍ୟ ସଂସଦ କ’ଣ?</h2>
-            </div>
-            <div class="era-nav" aria-label="Jump to Era">
-                <a href="#chapter-legacy" class="era-chip"><span>●</span> କଳାକାର ଓ ପରମ୍ପରା</a>
-                <a href="#chapter-1942" class="era-chip"><span>୧୯୪୨</span> ଶ୍ରୀଶ୍ରୀ ରଘୁନାଥ ଦେବ ପ୍ରାଙ୍ଗଣ</a>
-                <a href="#chapter-1989" class="era-chip"><span>୧୯୮୯–ବର୍ତ୍ତମାନ</span> ନୂତନ ନେତୃତ୍ୱ ଓ ବୃକ୍ଷରୋପଣ</a>
-            </div>
+    <!-- Main Photo & Paragraph View -->
+    <main class="about-showcase container">
+        <div class="section-intro reveal">
+            <span class="section-kicker">ପରିଚୟ</span>
+            <h2 class="section-heading">ଶ୍ରୀ ରାମଲୀଳା ନାଟ୍ୟ ସଂସଦ କ’ଣ?</h2>
+            <div class="gold-rule"></div>
         </div>
 
-        <article class="story-chapter reveal" id="chapter-legacy">
-            <span class="chapter-tag">ଅପରାଜେୟ କଳାକାର</span>
-            <p>
-                ଦିନ ଗଡି ଯାଏ, ବର୍ଷ ସରିଯାଏ । ସମୟ ଚକ୍ରରେ ସବୁକିଛି ଚିରକାଳ ପାଇଁ ନିଶ୍ଚିହ୍ନ ହୋଇଯାଏ ।ହେଲେ ସେହି ଜଣଙ୍କ ଆଗରେ ହାର ମାନିଥାଏ ସମୟ ।ନତମସ୍ତକ ହୋଇ ତାର ସ୍ମୃତି କୁ ସବୁଦିନ ପାଇଁ ଉତ୍ତରପିଢି ଆଗରେ ବଖାଣୁଥାଏ । ସେହି ଅପରାଜେୟ ବ୍ୟକ୍ତିତ୍ଵ ହେଉଛି କଳାକାର । ସର୍ବଗ୍ରାସୀ ସମୟର ସ୍ରୋତରେ ସିନା ମଞ୍ଚ ଉପରୁ କିମ୍ବା ଇହଧାମରୁ କଳାକାର ଟିଏ ସବୁଦିନ ପାଇଁ ବିଦାୟ ନେଇଯାଏ, ହେଲେ ତାର କଳା ଓ ଅଭିନୟ ଚିରଦିନ ପାଇଁ ସତେଜ ହୋଇ ରହି ଯାଇଥାଏ । ବର୍ଷ ପରେ ବର୍ଷ ଗଡି ଚାଲୁଥାଏ, ହେଲେ କଳାକାର ଅଭିନୟ ସବୁବେଳେ କାଲି ପରିକା ଲାଗୁଥାଏ । ଏଇ ଯେମିତି ଆମ ଅନୁଷ୍ଠାନ ଶ୍ରୀଶ୍ରୀ ରାମଲୀଳା ନାଟ୍ୟ ସଂସଦ , କୁଶପଙ୍ଗୀ। କଟକ ଜିଲ୍ଲା ବାଙ୍କୀ - ଡମପଡ଼ା ବ୍ଲକ୍ ଅନ୍ତର୍ଗତ କୁଶପଙ୍ଗୀ ଗ୍ରାମର ଏହି ସାଂସ୍କୃତିକ ଅନୁଷ୍ଠାନ। ଇଂରେଜ ଶାସନ କାଳରୁ ଆରମ୍ଭ ହୋଇଥିବା ଏହି ଅନୁଷ୍ଠାନର ଅନେକ କଳାକାର ଇହଧାମରୁ ବିଦାୟ ନେଲେଣି । ଅନେକ ମଞ୍ଚରୁ ସେବାନିବୃତ ହେଲେଣି । କିନ୍ତୁ ଆଜି ବି ଅନୁଷ୍ଠାନ ନୂଆ ଯୁବପିଢି ଙ୍କୁ ଧରି ଅଭିନୟର ଯାଦୁରେ ସମଗ୍ର ଅଞ୍ଚଳକୁ ଉଦଦ୍ଭାସିତ କରୁଛି ।
-            </p>
+        <!-- Row 1: Photo Left, Legacy Paragraph Right -->
+        <article class="photo-story-row reveal">
+            <div class="story-media-col">
+                <div class="story-frame zoomable-img">
+                    <img src="../assets/images/memories.jpeg" alt="Kuspangi Ramleela Artists Heritage" loading="lazy">
+                    <span class="story-caption-pill">କଳାକାର ଓ ପରମ୍ପରା</span>
+                </div>
+            </div>
+            <div class="story-text-col">
+                <span class="story-badge">ଅପରାଜେୟ କଳାକାର</span>
+                <h3>ଅଭିନୟର ଅମର ସ୍ମୃତି</h3>
+                <p>
+                    ଦିନ ଗଡି ଯାଏ, ବର୍ଷ ସରିଯାଏ । ସମୟ ଚକ୍ରରେ ସବୁକିଛି ଚିରକାଳ ପାଇଁ ନିଶ୍ଚିହ୍ନ ହୋଇଯାଏ ।ହେଲେ ସେହି ଜଣଙ୍କ ଆଗରେ ହାର ମାନିଥାଏ ସମୟ ।ନତମସ୍ତକ ହୋଇ ତାର ସ୍ମୃତି କୁ ସବୁଦିନ ପାଇଁ ଉତ୍ତରପିଢି ଆଗରେ ବଖାଣୁଥାଏ । ସେହି ଅପରାଜେୟ ବ୍ୟକ୍ତିତ୍ଵ ହେଉଛି କଳାକାର । ସର୍ବଗ୍ରାସୀ ସମୟର ସ୍ରୋତରେ ସିନା ମଞ୍ଚ ଉପରୁ କିମ୍ବା ଇହଧାମରୁ କଳାକାର ଟିଏ ସବୁଦିନ ପାଇଁ ବିଦାୟ ନେଇଯାଏ, ହେଲେ ତାର କଳା ଓ ଅଭିନୟ ଚିରଦିନ ପାଇଁ ସତେଜ ହୋଇ ରହି ଯାଇଥାଏ । ବର୍ଷ ପରେ ବର୍ଷ ଗଡି ଚାଲୁଥାଏ, ହେଲେ କଳାକାର ଅଭିନୟ ସବୁବେଳେ କାଲି ପରିକା ଲାଗୁଥାଏ । ଏଇ ଯେମିତି ଆମ ଅନୁଷ୍ଠାନ ଶ୍ରୀଶ୍ରୀ ରାମଲୀଳା ନାଟ୍ୟ ସଂସଦ , କୁଶପଙ୍ଗୀ। କଟକ ଜିଲ୍ଲା ବାଙ୍କୀ - ଡମପଡ଼ା ବ୍ଲକ୍ ଅନ୍ତର୍ଗତ କୁଶପଙ୍ଗୀ ଗ୍ରାମର ଏହି ସାଂସ୍କୃତିକ ଅନୁଷ୍ଠାନ। ଇଂରେଜ ଶାସନ କାଳରୁ ଆରମ୍ଭ ହୋଇଥିବା ଏହି ଅନୁଷ୍ଠାନର ଅନେକ କଳାକାର ଇହଧାମରୁ ବିଦାୟ ନେଲେଣି । ଅନେକ ମଞ୍ଚରୁ ସେବାନିବୃତ ହେଲେଣି । କିନ୍ତୁ ଆଜି ବି ଅନୁଷ୍ଠାନ ନୂଆ ଯୁବପିଢି ଙ୍କୁ ଧରି ଅଭିନୟର ଯାଦୁରେ ସମଗ୍ର ଅଞ୍ଚଳକୁ ଉଦଦ୍ଭାସିତ କରୁଛି ।
+                </p>
+            </div>
         </article>
 
-        <article class="story-chapter reveal delay-1" id="chapter-1942">
-            <span class="chapter-tag">୧୯୪୨ • ଶୁଭାରମ୍ଭ</span>
-            <p>
-                ୧୯୪୨ ମସିହାର କଥା । ଗାନ୍ଧିଜୀଙ୍କ ନେତୃତ୍ବରେ ସ୍ଵାଧୀନତା ଆନ୍ଦୋଳନ ଅନ୍ତିମ ପର୍ଯ୍ୟାୟ ଆଡ଼କୁ ଯାଉଥାଏ । ସେହି ସମୟରେ ଡମପଡ଼ାଗଡର ରାଜା ଅମର ବୀରବର ଭ୍ରମରସିଂହ ରାୟଙ୍କ ପ୍ରୋତ୍ସାହନରେ ଆରମ୍ଭ ହୋଇଥିଲା ରାମଲୀଳା ନାଟ୍ୟ ସଂସଦ। ଗ୍ରାମର ମଧ୍ୟଭାଗ ଶ୍ରୀଶ୍ରୀ ରଘୁନାଥ ଦେବ ଜୀଉଙ୍କ ମନ୍ଦିର ପ୍ରାଙ୍ଗଣରେ ରାମାୟଣ କଥାବସ୍ତୁକୁ ଆଧାର କରି ଗ୍ରାମର କଳାକାରମାନେ ମଞ୍ଚସ୍ଥ କରିଥିଲେ ରାମଲୀଳା । ଗ୍ରାମର ମୁଖିଆ ସ୍ୱର୍ଗତଃ ଇଶ୍ଵର ମତଗଜ୍ ସିଂ ଓ ସ୍ୱର୍ଗତଃ ବାଞ୍ଚ୍ଚାନିଧି ମହାପାତ୍ରଙ୍କ ସହଯୋଗରେ ସ୍ୱର୍ଗତଃ ଲୋକନାଥ ଲେଙ୍କା ଓ ବଙ୍କିମ ବିହାରୀ ନାୟକ ପ୍ରମୁଖଙ୍କ ନେତୃତ୍ୱରେ ଏହି ସାଂସ୍କୃତିକ ଅନୁଷ୍ଠାନର ଶୁଭାରମ୍ଭ ହୋଇଥିଲା । ମହାନଦୀ ଓ ଚନ୍ଦକା ଜଙ୍ଗଲ ମଧ୍ୟବର୍ତ୍ତୀ ଏହି ଗ୍ରାମର ପରିଚୟ କହିଲେ ଶ୍ରୀଶ୍ରୀ ରାମଲୀଳା ନାଟ୍ୟ ସଂସଦ କୁ ହିଁ ବୁଝାଏ। ସମୟ ବଦଳିବା ସହ ଆଧୁନିକତାର ଚାକଚକ୍ୟ ଏବେ ସମାଜକୁ ଗ୍ରାସ କରି ଚାଲିଛି । ହେଲେ ତାରି ମଧ୍ୟରେ ବଞ୍ଚି ରହିଛି ଏହି ଅନୁଷ୍ଠାନ ।
-            </p>
+        <!-- Row 2: 1942 Story Left, Photo Right -->
+        <article class="photo-story-row reverse reveal delay-1">
+            <div class="story-media-col">
+                <div class="story-frame zoomable-img">
+                    <img src="../assets/images/banner7.jpeg" alt="Shree Shree Ramleela Natya Sansad Kuspangi 1942 Tradition" loading="lazy">
+                    <span class="story-caption-pill">୧୯୪୨ • ଶ୍ରୀଶ୍ରୀ ରଘୁନାଥ ଦେବ ପ୍ରାଙ୍ଗଣ</span>
+                </div>
+            </div>
+            <div class="story-text-col">
+                <span class="story-badge">୧୯୪୨ • ଶୁଭାରମ୍ଭ</span>
+                <h3>କୁଶପଙ୍ଗୀରେ ରାମଲୀଳାର ମୂଳଦୁଆ</h3>
+                <p>
+                    ୧୯୪୨ ମସିହାର କଥା । ଗାନ୍ଧିଜୀଙ୍କ ନେତୃତ୍ବରେ ସ୍ଵାଧୀନତା ଆନ୍ଦୋଳନ ଅନ୍ତିମ ପର୍ଯ୍ୟାୟ ଆଡ଼କୁ ଯାଉଥାଏ । ସେହି ସମୟରେ ଡମପଡ଼ାଗଡର ରାଜା ଅମର ବୀରବର ଭ୍ରମରସିଂହ ରାୟଙ୍କ ପ୍ରୋତ୍ସାହନରେ ଆରମ୍ଭ ହୋଇଥିଲା ରାମଲୀଳା ନାଟ୍ୟ ସଂସଦ। ଗ୍ରାମର ମଧ୍ୟଭାଗ ଶ୍ରୀଶ୍ରୀ ରଘୁନାଥ ଦେବ ଜୀଉଙ୍କ ମନ୍ଦିର ପ୍ରାଙ୍ଗଣରେ ରାମାୟଣ କଥାବସ୍ତୁକୁ ଆଧାର କରି ଗ୍ରାମର କଳାକାରମାନେ ମଞ୍ଚସ୍ଥ କରିଥିଲେ ରାମଲୀଳା । ଗ୍ରାମର ମୁଖିଆ ସ୍ୱର୍ଗତଃ ଇଶ୍ଵର ମତଗଜ୍ ସିଂ ଓ ସ୍ୱର୍ଗତଃ ବାଞ୍ଚ୍ଚାନିଧି ମହାପାତ୍ରଙ୍କ ସହଯୋଗରେ ସ୍ୱର୍ଗତଃ ଲୋକନାଥ ଲେଙ୍କା ଓ ବଙ୍କିମ ବିହାରୀ ନାୟକ ପ୍ରମୁଖଙ୍କ ନେତୃତ୍ୱରେ ଏହି ସାଂସ୍କୃତିକ ଅନୁଷ୍ଠାନର ଶୁଭାରମ୍ଭ ହୋଇଥିଲା । ମହାନଦୀ ଓ ଚନ୍ଦକା ଜଙ୍ଗଲ ମଧ୍ୟବର୍ତ୍ତୀ ଏହି ଗ୍ରାମର ପରିଚୟ କହିଲେ ଶ୍ରୀଶ୍ରୀ ରାମଲୀଳା ନାଟ୍ୟ ସଂସଦ କୁ ହିଁ ବୁଝାଏ। ସମୟ ବଦଳିବା ସହ ଆଧୁନିକତାର ଚାକଚକ୍ୟ ଏବେ ସମାଜକୁ ଗ୍ରାସ କରି ଚାଲିଛି । ହେଲେ ତାରି ମଧ୍ୟରେ ବଞ୍ଚି ରହିଛି ଏହି ଅନୁଷ୍ଠାନ ।
+                </p>
+            </div>
         </article>
 
-        <article class="story-chapter reveal delay-2" id="chapter-1989">
-            <span class="chapter-tag">୧୯୮୯–ବର୍ତ୍ତମାନ • ପୌରାଣିକ, ସାମାଜିକ ଓ ବୃକ୍ଷରୋପଣ</span>
-            <p>
-                ସମୟକ୍ରମେ ଅନୁଷ୍ଠାନର ପୁରୋଧାମାନେ ମଧ୍ୟ ବିଦାୟ ନେଇଛନ୍ତି ।୧୯୮୯ ମସିହାରୁ ଶ୍ରୀଯୁକ୍ତ ଦାମୋଦର ଲେଙ୍କା ଓ ଶ୍ରୀଯୁକ୍ତ ବିଭୁ ପ୍ରସାଦ ନାୟକଙ୍କ ତତ୍ବାବଧାନରେ ଏହି ଅନୁଷ୍ଠାନ ଦୀର୍ଘ ୩୦ବର୍ଷ ଧରି ପୌରାଣିକ ଓ ସାମାଜିକ ନାଟକ ପରିବେଷଣ କରି ସମଗ୍ର ବାଙ୍କୀ ଅଞ୍ଚଳରେ ସୁନାମ ଅର୍ଜନ କରିପାରିଛି । ୨୦୧୯ ମସିହାରେ ଶ୍ରୀଯୁକ୍ତ ଦାମୋଦର ଲେଙ୍କାଙ୍କ ଦେହାନ୍ତ ପରେ ଏବେ ଡ଼.ସ୍ମୃତି ରଞ୍ଜନ ଲେଙ୍କା ଓ ଶ୍ରୀଯୁକ୍ତ ବିଭୁପ୍ରସାଦ ନାୟକଙ୍କ ନେତୃତ୍ବରେ ଅନୁଷ୍ଠାନ ପରିଚାଳିତ ହେଉଛି। ମଞ୍ଚ କଳା ସହିତ ବୃକ୍ଷରୋପଣ ଭଳି ମହତ କାର୍ଯ୍ୟକୁ ମଧ୍ୟ ବ୍ରତ ଭାବରେ ଗ୍ରହଣ କରି ନେଇଛି ଅନୁଷ୍ଠାନ।।।
-            </p>
+        <!-- Row 3: Photo Left, 1989–Present & Plantation Paragraph Right -->
+        <article class="photo-story-row reveal delay-2">
+            <div class="story-media-col">
+                <div class="story-frame zoomable-img">
+                    <img src="../assets/images/memories1.jpeg" alt="Leadership and Tree Plantation Kuspangi" loading="lazy">
+                    <span class="story-caption-pill">୧୯୮୯–ବର୍ତ୍ତମାନ • ନେତୃତ୍ୱ ଓ ବୃକ୍ଷରୋପଣ</span>
+                </div>
+            </div>
+            <div class="story-text-col">
+                <span class="story-badge">ନୂତନ ପିଢ଼ି</span>
+                <h3>ନେତୃତ୍ୱ, ନାଟକ ଓ ସେବା</h3>
+                <p>
+                    ସମୟକ୍ରମେ ଅନୁଷ୍ଠାନର ପୁରୋଧାମାନେ ମଧ୍ୟ ବିଦାୟ ନେଇଛନ୍ତି ।୧୯୮୯ ମସିହାରୁ ଶ୍ରୀଯୁକ୍ତ ଦାମୋଦର ଲେଙ୍କା ଓ ଶ୍ରୀଯୁକ୍ତ ବିଭୁ ପ୍ରସାଦ ନାୟକଙ୍କ ତତ୍ବାବଧାନରେ ଏହି ଅନୁଷ୍ଠାନ ଦୀର୍ଘ ୩୦ବର୍ଷ ଧରି ପୌରାଣିକ ଓ ସାମାଜିକ ନାଟକ ପରିବେଷଣ କରି ସମଗ୍ର ବାଙ୍କୀ ଅଞ୍ଚଳରେ ସୁନାମ ଅର୍ଜନ କରିପାରିଛି । ୨୦୧୯ ମସିହାରେ ଶ୍ରୀଯୁକ୍ତ ଦାମୋଦର ଲେଙ୍କାଙ୍କ ଦେହାନ୍ତ ପରେ ଏବେ ଡ଼.ସ୍ମୃତି ରଞ୍ଜନ ଲେଙ୍କା ଓ ଶ୍ରୀଯୁକ୍ତ ବିଭୁପ୍ରସାଦ ନାୟକଙ୍କ ନେତୃତ୍ବରେ ଅନୁଷ୍ଠାନ ପରିଚାଳିତ ହେଉଛି। ମଞ୍ଚ କଳା ସହିତ ବୃକ୍ଷରୋପଣ ଭଳି ମହତ କାର୍ଯ୍ୟକୁ ମଧ୍ୟ ବ୍ରତ ଭାବରେ ଗ୍ରହଣ କରି ନେଇଛି ଅନୁଷ୍ଠାନ।।।
+                </p>
+            </div>
         </article>
 
-        <div class="sacred-divider reveal" aria-hidden="true">
-            <span>❖ ✦ ❖</span>
-        </div>
-
-        <div class="editorial-split">
-            <div class="editorial-col reveal">
+        <!-- Row 4: Mission Points Left, Photo Right -->
+        <article class="photo-story-row reverse reveal">
+            <div class="story-media-col">
+                <div class="story-frame zoomable-img">
+                    <img src="../assets/images/events/stagepic15.jpeg" alt="Ramleela Stage Performance" loading="lazy">
+                    <span class="story-caption-pill">ଆଦର୍ଶ ଓ ସଂସ୍କୃତି</span>
+                </div>
+            </div>
+            <div class="story-text-col">
+                <span class="story-badge">ଲକ୍ଷ୍ୟ</span>
                 <h3>ଆମର ଲକ୍ଷ୍ୟ (Our Mission)</h3>
-                <ul class="mission-list">
+                <ul class="mission-points">
                     <li>ଭଗବାନ ଶ୍ରୀ ରାମଚନ୍ଦ୍ରଙ୍କର ଆଦର୍ଶ ଏବଂ ମୂଲ୍ୟବୋଧକୁ ଆଧୁନିକ ସମାଜରେ ପହଞ୍ଚାଇବା।</li>
                     <li>ଆଗାମୀ ଯୁବପିଢ଼ିଙ୍କ ମଧ୍ୟରେ ଆମର ପ୍ରାଚୀନ ସଂସ୍କୃତି ଓ ପରମ୍ପରା ପ୍ରତି ଆଗ୍ରହ ସୃଷ୍ଟି କରିବା।</li>
                     <li>ଗ୍ରାମାଞ୍ଚଳର ଲୁକ୍କାୟିତ ପ୍ରତିଭା ଏବଂ କଳାକାରମାନଙ୍କୁ ଏକ ଉପଯୁକ୍ତ ମଞ୍ଚ ପ୍ରଦାନ କରିବା।</li>
                     <li>ସମାଜରେ ନ୍ୟାୟ, ସତ୍ୟ ଏବଂ ଭାଇଚାରାର ବାର୍ତ୍ତା ପ୍ରସାର କରିବା।</li>
                 </ul>
             </div>
+        </article>
 
-            <div class="editorial-col reveal delay-1">
-                <h3>ସାମାଜିକ ପ୍ରଭାବ (Social Impact)</h3>
-                <div class="impact-copy">
-                    <p>
-                        ଆମର ଏହି ପ୍ରୟାସ କେବଳ ଏକ ନାଟକ ନୁହେଁ, ବରଂ ଗାଁ ଲୋକଙ୍କୁ ଏକାଠି କରିବାର ଏକ ମାଧ୍ୟମ। ରାମଲୀଳା ଆୟୋଜନ ସମୟରେ ଗାଁରେ ଏକ ଆଧ୍ୟାତ୍ମିକ ଏବଂ ଆନନ୍ଦମୟ ପରିବେଶ ସୃଷ୍ଟି ହୁଏ।
-                    </p>
-                    <p>
-                        ଜାତି, ଧର୍ମ, ବର୍ଣ୍ଣ ନିର୍ବିଶେଷରେ ସମସ୍ତ ଗ୍ରାମବାସୀ ଏକଜୁଟ ହୋଇ ଏହି ମହୋତ୍ସବରେ ସହଯୋଗ କରନ୍ତି। ଏହାଦ୍ୱାରା ଗାଁରେ ଏକତା ବୃଦ୍ଧି ପାଇବା ସହ ଆପୋଷ ବୁଝାମଣା ଆହୁରି ସୁଦୃଢ଼ ହୋଇଥାଏ। ସମସ୍ତେ ମିଶି କାମ କରିବା ଆମ ସଂସଦର ସବୁଠାରୁ ବଡ଼ ସଫଳତା।
-                    </p>
+        <!-- Row 5: Photo Left, Social Impact Paragraphs & History Link Right -->
+        <article class="photo-story-row reveal delay-1" style="margin-bottom: 0;">
+            <div class="story-media-col">
+                <div class="story-frame zoomable-img">
+                    <img src="../assets/images/events/rathajatra_event.jpeg" alt="Community Unity in Kuspangi" loading="lazy">
+                    <span class="story-caption-pill">ସାମାଜିକ ଏକତା</span>
                 </div>
-                <a href="../history/" class="editorial-link">ସମ୍ପୂର୍ଣ୍ଣ ଇତିହାସ ପଢ଼ନ୍ତୁ →</a>
             </div>
-        </div>
+            <div class="story-text-col">
+                <span class="story-badge">ସମାଜ</span>
+                <h3>ସାମାଜିକ ପ୍ରଭାବ (Social Impact)</h3>
+                <p>
+                    ଆମର ଏହି ପ୍ରୟାସ କେବଳ ଏକ ନାଟକ ନୁହେଁ, ବରଂ ଗାଁ ଲୋକଙ୍କୁ ଏକାଠି କରିବାର ଏକ ମାଧ୍ୟମ। ରାମଲୀଳା ଆୟୋଜନ ସମୟରେ ଗାଁରେ ଏକ ଆଧ୍ୟାତ୍ମିକ ଏବଂ ଆନନ୍ଦମୟ ପରିବେଶ ସୃଷ୍ଟି ହୁଏ।
+                </p>
+                <p>
+                    ଜାତି, ଧର୍ମ, ବର୍ଣ୍ଣ ନିର୍ବିଶେଷରେ ସମସ୍ତ ଗ୍ରାମବାସୀ ଏକଜୁଟ ହୋଇ ଏହି ମହୋତ୍ସବରେ ସହଯୋଗ କରନ୍ତି। ଏହାଦ୍ୱାରା ଗାଁରେ ଏକତା ବୃଦ୍ଧି ପାଇବା ସହ ଆପୋଷ ବୁଝାମଣା ଆହୁରି ସୁଦୃଢ଼ ହୋଇଥାଏ। ସମସ୍ତେ ମିଶି କାମ କରିବା ଆମ ସଂସଦର ସବୁଠାରୁ ବଡ଼ ସଫଳତା।
+                </p>
+                <a href="../history/" class="story-cta">ସମ୍ପୂର୍ଣ୍ଣ ଇତିହାସ ପଢ଼ନ୍ତୁ →</a>
+            </div>
+        </article>
     </main>
+
+    <!-- Lightbox Modal -->
+    <div id="about-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close Preview">&times;</button>
+        <img id="lightbox-img" src="" alt="Zoomed Image">
+    </div>
 
     <!-- Footer -->
     <footer>
@@ -708,14 +742,13 @@
         const themeToggleBtn = document.getElementById('theme-toggle');
         const rootElement = document.documentElement;
         
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        if (savedTheme === 'dark') {
+        if ((localStorage.getItem('theme') || 'light') === 'dark') {
             rootElement.setAttribute('data-theme', 'dark');
         }
 
         themeToggleBtn.addEventListener('click', () => {
-            const currentTheme = rootElement.getAttribute('data-theme');
-            if (currentTheme === 'dark') {
+            const isDark = rootElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
                 rootElement.removeAttribute('data-theme');
                 localStorage.setItem('theme', 'light');
             } else {
@@ -727,8 +760,8 @@
         let rootFontSize = 16;
         function changeFontSize(step) {
             if (step === 0) rootFontSize = 16;
-            else if (step > 0 && rootFontSize <= 20) rootFontSize += 2;
-            else if (step < 0 && rootFontSize >= 14) rootFontSize -= 2;
+            else if (step > 0 && rootFontSize < 22) rootFontSize += 2;
+            else if (step < 0 && rootFontSize > 14) rootFontSize -= 2;
             document.documentElement.style.fontSize = rootFontSize + 'px';
         }
 
@@ -736,7 +769,6 @@
         const menuBtn = document.getElementById('menu-btn');
         const closeMenuBtn = document.getElementById('mobile-menu-close');
         const mobileMenu = document.getElementById('mobile-menu');
-        const body = document.body;
 
         window.addEventListener('scroll', () => {
             if (window.scrollY > 50) navbar.classList.add('scrolled');
@@ -745,30 +777,47 @@
 
         function toggleMenu() {
             const isActive = mobileMenu.classList.contains('active');
-            if (isActive) {
-                mobileMenu.classList.remove('active');
-                menuBtn.setAttribute('aria-expanded', 'false');
-                body.style.overflow = 'auto';
-            } else {
-                mobileMenu.classList.add('active');
-                menuBtn.setAttribute('aria-expanded', 'true');
-                body.style.overflow = 'hidden';
-            }
+            mobileMenu.classList.toggle('active', !isActive);
+            menuBtn.setAttribute('aria-expanded', String(!isActive));
+            document.body.style.overflow = isActive ? 'auto' : 'hidden';
         }
 
         menuBtn.addEventListener('click', toggleMenu);
         closeMenuBtn.addEventListener('click', toggleMenu);
 
-        const revealCallback = (entries, observer) => {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('active');
                     observer.unobserve(entry.target);
                 }
             });
-        };
-        const revealObserver = new IntersectionObserver(revealCallback, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+        }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        const lightbox = document.getElementById('about-lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.getElementById('lightbox-close');
+
+        document.querySelectorAll('.zoomable-img img').forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt || 'Zoomed Image';
+                lightbox.classList.add('active');
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
+        });
     </script>
 </body>
 </html>
